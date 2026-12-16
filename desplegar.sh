@@ -49,6 +49,11 @@ if ! crontab -l 2>/dev/null | grep -q 'posventa/tools/vigilar.sh'; then
   ( crontab -l 2>/dev/null; echo "*/3 * * * * $D/tools/vigilar.sh"; echo "@reboot sleep 15 && $D/tools/arrancar.sh" ) | crontab -
   echo "· vigilante agregado al crontab"
 fi
+# El espejo de la Preventa de prod (README «Testing lee la Preventa de producción»): sólo si ya está su llave
+if [ -f "$HOME/.ssh/id_ed25519_posventa" ] && ! crontab -l 2>/dev/null | grep -q 'posventa/tools/espejo_prod.sh'; then
+  ( crontab -l 2>/dev/null; echo "*/15 * * * * $D/tools/espejo_prod.sh >> $D/espejo.log 2>&1" ) | crontab -
+  echo "· espejo de prod agregado al crontab"
+fi
 [ -x venv/bin/python ] || python3 -m venv venv
 ./venv/bin/pip install -q --disable-pip-version-check -r requirements.txt
 pkill -u "$USER" -f '[s]ervir.py --posventa-web' || true

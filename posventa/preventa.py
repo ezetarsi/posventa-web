@@ -15,6 +15,7 @@ import sqlite3
 import sys
 import threading
 import time
+from urllib.parse import quote
 
 from . import config
 
@@ -156,10 +157,11 @@ def ventas(clave):
 def fotos_url(clave, archivos, fotos_ver=None):
     """Las URLs (miniatura y grande) de las fotos de la Preventa: las MISMAS fotos, servidas por /fotos-pv."""
     v = "?v=%s" % fotos_ver if fotos_ver else ""
+    base = (config.FOTOS_URL or "/fotos-pv") + "/" + quote(clave)
     salida = []
     for a in archivos or ():
-        salida.append({"mini": "/fotos-pv/%s/%s%s" % (clave, a.replace(".webp", "_m.webp", 1), v),
-                       "grande": "/fotos-pv/%s/%s%s" % (clave, a, v)})
+        salida.append({"mini": "%s/%s%s" % (base, quote(a.replace(".webp", "_m.webp", 1)), v),
+                       "grande": "%s/%s%s" % (base, quote(a), v)})
     return salida
 
 

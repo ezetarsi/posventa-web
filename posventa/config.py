@@ -35,6 +35,11 @@ PREVENTA_APP = Path(os.environ.get("POSVENTA_PREVENTA_APP", "/opt/preventa/app")
 PREVENTA_DB = Path(os.environ.get("POSVENTA_PREVENTA_DB", "/mnt/datos/preventa/preventa.db"))
 PREVENTA_FOTOS = Path(os.environ.get("POSVENTA_PREVENTA_FOTOS", "/mnt/datos/preventa/fotos"))
 
+# LAS FOTOS POR URL: si está, las fotos no se sirven del disco sino desde la Preventa que ya las publica
+# (en testing, mientras se lee la de prod: https://preventa.sebigus.com.ar/fotos; Ezequiel 16/12/2026: «Las
+# fotos no le hagas copia [...] usá las que ya existen»). Vacía: /fotos-pv desde POSVENTA_PREVENTA_FOTOS.
+FOTOS_URL = os.environ.get("POSVENTA_FOTOS_URL", "").strip().rstrip("/")
+
 # Con qué se firman las cookies de sesión. Si cambia, se cierran todas las sesiones.
 SECRETO_SESION = os.environ.get("POSVENTA_SECRETO_SESION", "")
 

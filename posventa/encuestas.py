@@ -161,6 +161,8 @@ def foto(con, token, codigo):
     fotos = (p or {}).get("fotos") or []
     if not fotos:
         return None
+    if config.FOTOS_URL:
+        return preventa.fotos_url(lk["preventa"], fotos[:1])[0]["mini"]      # una URL: main redirige
     ruta = (config.PREVENTA_FOTOS / lk["preventa"] / fotos[0].replace(".webp", "_m.webp", 1))
     if not ruta.is_file():
         ruta = config.PREVENTA_FOTOS / lk["preventa"] / fotos[0]

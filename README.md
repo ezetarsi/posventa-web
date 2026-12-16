@@ -105,6 +105,21 @@ python tests/probar_posventa.py C:/preventa/app    # punta a punta contra una Pr
 | `POSVENTA_AMBIENTE` | `prod` sólo en producción; sin ella se ve la franja de PRUEBAS |
 | `POSVENTA_PUERTO` / `POSVENTA_HOST` | 8102 |
 
+## Testing lee la Preventa de producción
+
+Hasta que Posventa esté en producción, la de testing lee la Preventa **de prod** (Ezequiel, 16/12/2026:
+«Que esté conectada en línea hasta que tengamos posventa en producción»). La Preventa de testing no tiene
+los pedidos de DICIEMBRE 26.
+
+- `tools/espejo_prod.sh` (crontab de testing, cada 15 min) baja por ssh una copia consistente de
+  `preventa.db` y el código `app/` de prod a `data/espejo/`, la verifica y la cambia de un solo `mv`. Si
+  cambió el código de la Preventa, reinicia Posventa.
+- La llave `~/.ssh/id_ed25519_posventa` de testing en prod sólo puede correr `deploy/espejo_servidor.py`
+  (comando forzado en `authorized_keys`, `from=` la IP de testing): no da shell. Se revoca borrando esa línea.
+- **Las fotos no se copian**: `POSVENTA_FOTOS_URL=https://preventa.sebigus.com.ar/fotos` y la pantalla las
+  pide directo a la Preventa de prod, que ya las publica.
+- En el `.env` de testing: `POSVENTA_PREVENTA_APP=…/data/espejo/app`, `POSVENTA_PREVENTA_DB=…/data/espejo/preventa.db`.
+
 ## Desplegar
 
 ```

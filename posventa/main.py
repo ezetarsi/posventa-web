@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from . import config, db, encuestas, feedback, preventa, usuarios
@@ -308,6 +308,8 @@ def foto_encuesta(token: str, codigo: str):
         ruta = encuestas.foto(con, token, codigo)
     if not ruta:
         raise HTTPException(404)
+    if isinstance(ruta, str):
+        return RedirectResponse(ruta, status_code=302)
     return FileResponse(ruta, media_type=TIPOS.get(ruta.suffix.lower()))
 
 
