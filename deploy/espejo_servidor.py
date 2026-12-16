@@ -44,7 +44,7 @@ def main():
                 cols = {r[1] for r in copia.execute("PRAGMA table_info(usuario)")}
                 for col in ("clave_hash", "clave", "clave_marca"):
                     if col in cols:
-                        copia.execute("UPDATE usuario SET %s = NULL" % col)
+                        copia.execute("UPDATE usuario SET %s = ''" % col)     # '' y no NULL: clave_hash es NOT NULL
             if "clave_guardada" in tablas:
                 copia.execute("DELETE FROM clave_guardada")
         copia.execute("PRAGMA journal_mode = DELETE")
