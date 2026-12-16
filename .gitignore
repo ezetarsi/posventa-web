@@ -1,0 +1,9 @@
+.venv/
+venv/
+data/
+.env
+.env.local
+__pycache__/
+*.pyc
+version.txt
+*.log

@@ -1,0 +1,141 @@
+/* Posventa Sebigus — encima de estilo.css (la hoja de la Preventa, igual que Compras).
+   Lo único que cambia de raíz es el color: el naranja de Posventa. */
+
+:root {
+  --marca: #e8620c; --marca-claro: #f59e42; --marca-suave: #fff1e6;
+  --canvas: #f6f3f0; --hoja-2: #fcfaf8; --hoja-3: #f4eee9;
+  --linea: #ebe2da; --linea-fuerte: #d8cabd;
+  --so-t: #9a3d00; --so-f: #fff4ea; --so-b: #f6cfab;
+  --gris-f: #ece9e6;
+  --verde: #1f9d55; --amarillo: #e0a106; --rojo: #d23a2a;
+}
+:root[data-piel="oscuro"] {
+  --marca: #f08a3c; --marca-claro: #ffb070; --marca-suave: #3a2618;
+  --canvas: #171412; --hoja: #201c19; --hoja-2: #26211d; --hoja-3: #2e2823;
+  --linea: #3a332d; --linea-fuerte: #4c433b;
+  --so-t: #ffb98a; --so-f: #33221a; --so-b: #5c3a24;
+  --gris-f: #1a1715;
+}
+header.barra { background: linear-gradient(100deg, #d9560a 0%, var(--marca) 45%, #f2832d 100%); }
+:root[data-piel="oscuro"] header.barra { background: linear-gradient(100deg, #8f3a07 0%, #b4500f 60%, #c8661c 100%); }
+
+.franja-pruebas { background: repeating-linear-gradient(135deg, #fff3c4 0 14px, #ffe48a 14px 28px); color: #5d4300;
+  text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 3px; }
+
+button.chip, .chip { cursor: pointer; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--linea-fuerte); background: var(--hoja); color: var(--tinta); font-size: 13px; font-weight: 600; }
+.btn:hover { border-color: var(--marca); color: var(--marca); }
+.btn.prim { background: var(--marca); border-color: var(--marca); color: #fff; }
+.btn.prim:hover { background: var(--marca-claro); color: #fff; }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn.chico { padding: 4px 9px; font-size: 12px; }
+.btn.wa { background: #1fa855; border-color: #1fa855; color: #fff; }
+
+input.campo, select.campo, textarea.campo {
+  padding: 7px 10px; border: 1px solid var(--linea-fuerte); border-radius: 8px; background: var(--hoja);
+  color: var(--tinta); font: inherit; font-size: 13px; }
+input.campo:focus, select.campo:focus, textarea.campo:focus { outline: 2px solid var(--marca); outline-offset: -1px; }
+
+/* ------------------------------------------------------------- la planilla */
+.pv-hoja { padding: 0 0 20px; }
+.pv-kpis { padding: 14px 18px 0; }
+.pv-barra { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; padding: 10px 18px;
+  background: var(--hoja); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); position: sticky; top: 54px; z-index: 30; }
+.pv-barra .sep { flex: 1; }
+.pv-barra .cuenta { color: var(--tinta-3); font-size: 12px; }
+.pv-scroll { overflow: auto; max-height: calc(100vh - 54px - 52px); background: var(--hoja); }
+table.xl { border-collapse: separate; border-spacing: 0; font-size: 12.5px; min-width: 100%; }
+table.xl th, table.xl td { border-right: 1px solid var(--linea); border-bottom: 1px solid var(--linea); padding: 4px 7px;
+  white-space: nowrap; background: var(--hoja); }
+table.xl thead th { position: sticky; top: 0; z-index: 3; background: var(--hoja-3); font-size: 10.5px; font-weight: 700;
+  letter-spacing: .05em; text-transform: uppercase; color: var(--tinta-2); text-align: center; vertical-align: bottom; }
+table.xl thead th.ordenable { cursor: pointer; }
+table.xl thead th.ordenable:hover { color: var(--marca); }
+table.xl thead th.ord { color: var(--marca); text-decoration: underline; }
+table.xl thead th.pv-col { background: var(--so-f); color: var(--so-t); border-bottom: 2px solid var(--marca); }
+table.xl thead th.cli { writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; height: 150px; max-height: 150px;
+  font-size: 10.5px; font-weight: 650; text-transform: none; letter-spacing: 0; padding: 6px 4px; }
+table.xl thead th.cli.rel { color: var(--marca); }
+table.xl .fijo { position: sticky; z-index: 2; }
+table.xl thead .fijo { z-index: 4; }
+table.xl td.n, table.xl th.n { text-align: right; font-variant-numeric: tabular-nums; }
+table.xl td.desc { max-width: 300px; overflow: hidden; text-overflow: ellipsis; }
+table.xl td.cod { font-family: var(--mono); font-size: 12px; }
+table.xl td.foto { padding: 1px 3px; width: 40px; }
+table.xl td.foto img { width: 34px; height: 34px; object-fit: contain; background: #fff; border-radius: 4px; display: block; cursor: zoom-in; }
+table.xl tbody tr:hover td { background: var(--marca-suave); }
+table.xl td.pvc { background: var(--so-f); }
+table.xl td.gris { background: var(--gris-f); }
+table.xl tbody tr:hover td.gris { background: var(--gris-f); }
+table.xl td.cc { text-align: center; min-width: 44px; font-variant-numeric: tabular-nums; cursor: default; }
+table.xl td.cc.vend { cursor: pointer; color: var(--tinta-3); }
+table.xl td.cc.vend:hover { outline: 2px solid var(--marca); outline-offset: -2px; }
+table.xl td.cc.dato { color: var(--so-t); font-weight: 700; background: var(--so-f); }
+table.xl td.cc small { display: block; font-size: 9.5px; font-weight: 500; color: var(--tinta-3); }
+table.xl tfoot td { position: sticky; bottom: 0; background: var(--hoja-3); font-weight: 700; z-index: 2; }
+.nuevo-tag { display: inline-block; background: var(--nuevo-f); color: var(--nuevo-t); border-radius: 4px; font-size: 9.5px;
+  font-weight: 800; padding: 0 4px; margin-left: 4px; }
+
+.senal { display: inline-block; width: 13px; height: 13px; border-radius: 50%; vertical-align: middle; }
+.senal.verde { background: var(--verde); } .senal.amarillo { background: var(--amarillo); } .senal.rojo { background: var(--rojo); }
+.senal.debil { opacity: .4; box-shadow: inset 0 0 0 2px rgba(255,255,255,.6); }
+.pct-barra { display: inline-block; width: 46px; height: 6px; border-radius: 3px; background: var(--linea); vertical-align: middle;
+  margin-left: 5px; overflow: hidden; }
+.pct-barra i { display: block; height: 100%; background: var(--marca); }
+
+/* ------------------------------------------------------------- carga */
+.carga-cab { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; margin-bottom: 14px; }
+.carga-cab label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; font-weight: 650; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--tinta-2); }
+.lista-cli { max-height: 340px; overflow: auto; border: 1px solid var(--linea); border-radius: 8px; }
+.lista-cli .it { display: flex; justify-content: space-between; gap: 10px; padding: 7px 11px; cursor: pointer; border-bottom: 1px solid var(--linea); font-size: 13px; }
+.lista-cli .it:hover { background: var(--marca-suave); }
+.lista-cli .it small { color: var(--tinta-3); }
+.lista-cli .it.rel b::after { content: " ●"; color: var(--marca); }
+table.datos input.celda-in { width: 72px; padding: 5px 7px; border: 1px solid var(--linea-fuerte); border-radius: 6px; text-align: right;
+  background: var(--hoja); color: var(--tinta); font: inherit; font-size: 13px; }
+table.datos input.celda-in.txt { width: 220px; text-align: left; }
+table.datos input.celda-in.cambio, table.datos select.cambio { border-color: var(--marca); background: var(--marca-suave); }
+table.datos tr.rechazo td { background: var(--mal-f); }
+.masivo { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 10px 14px; background: var(--so-f);
+  border: 1px dashed var(--so-b); border-radius: 10px; margin-bottom: 12px; font-size: 13px; }
+.estrellas { display: inline-flex; gap: 1px; }
+.estrellas button { border: 0; background: none; font-size: 19px; line-height: 1; padding: 0 1px; cursor: pointer; color: var(--linea-fuerte); }
+.estrellas button.on { color: #f5a623; }
+.dieces { display: inline-flex; gap: 2px; }
+.dieces button { width: 22px; height: 22px; border-radius: 5px; border: 1px solid var(--linea-fuerte); background: var(--hoja);
+  font-size: 11px; cursor: pointer; padding: 0; }
+.dieces button.on { background: var(--marca); color: #fff; border-color: var(--marca); }
+
+/* ------------------------------------------------------------- encuestas */
+.escalas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 900px) { .escalas { grid-template-columns: 1fr; } }
+.escala { border: 2px solid var(--linea); border-radius: 12px; padding: 14px; cursor: pointer; background: var(--hoja); }
+.escala.acti { border-color: var(--marca); background: var(--marca-suave); }
+.escala h3 { margin: 0 0 8px; font-size: 14px; }
+.escala .muestra { font-size: 22px; letter-spacing: 2px; color: #f5a623; }
+.escala .muestra.diez { font-size: 13px; color: var(--tinta); letter-spacing: 0; }
+.escala .muestra.pct { font-size: 13px; color: var(--tinta); }
+.form-enc { display: grid; gap: 14px; }
+.form-enc label.r { display: flex; flex-direction: column; gap: 5px; font-size: 11.5px; font-weight: 650; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--tinta-2); }
+.casillas { max-height: 220px; overflow: auto; border: 1px solid var(--linea); border-radius: 8px; padding: 6px 10px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 2px 14px; font-size: 13px; }
+.casillas label { display: flex; gap: 6px; align-items: center; padding: 3px 0; cursor: pointer; text-transform: none; letter-spacing: 0;
+  font-weight: 400; color: var(--tinta); }
+.estado-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+.estado-pill.ok { background: var(--ok-f); color: var(--ok-t); }
+.estado-pill.avi { background: var(--avi-f); color: var(--avi-t); }
+.estado-pill.neu { background: var(--hoja-3); color: var(--tinta-2); }
+.estado-pill.mal { background: var(--mal-f); color: var(--mal-t); }
+.link-txt { font-family: var(--mono); font-size: 11.5px; color: var(--tinta-2); max-width: 280px; overflow: hidden; text-overflow: ellipsis;
+  display: inline-block; vertical-align: middle; }
+
+.foto-grande { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; z-index: 200; cursor: zoom-out; }
+.foto-grande img { max-width: 80vw; max-height: 80vh; background: #fff; border-radius: 10px; }
+.toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--tinta); color: var(--hoja);
+  padding: 10px 18px; border-radius: 10px; font-size: 13.5px; z-index: 300; box-shadow: var(--sombra); }
+.toast.mal { background: var(--mal-t); color: #fff; }
+.o-dialogo-cuerpo input[type=checkbox] { display: inline; width: auto; margin: 0 6px 0 0; }
+.o-dialogo-pie { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--linea); }
