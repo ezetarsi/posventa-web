@@ -36,5 +36,6 @@ if [ "$CAMBIO_APP" = 1 ]; then
   echo "$(date '+%F %T') cambió el código de la Preventa de prod: se reinicia Posventa" >> posventa.log
   pkill -u "$(id -un)" -f '[s]ervir.py --posventa-web' || true
   sleep 2
-  setsid nohup ./tools/arrancar.sh >/dev/null 2>&1 < /dev/null &
+  # 9>&-: si Posventa hereda el candado, ninguna copia posterior vuelve a correr
+  setsid nohup ./tools/arrancar.sh >/dev/null 2>&1 < /dev/null 9>&- &
 fi
