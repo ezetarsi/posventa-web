@@ -26,7 +26,7 @@ assert n > 0, "la copia no tiene pedidos"
 PY
 date '+%F %T' > "$NUEVO/traido.txt"
 CAMBIO_APP=1
-if [ -d "$D/app" ] && diff -rq "$D/app" "$NUEVO/app" >/dev/null 2>&1; then CAMBIO_APP=0; fi
+if [ -d "$D/app" ] && diff -rq -x __pycache__ "$D/app" "$NUEVO/app" >/dev/null 2>&1; then CAMBIO_APP=0; fi
 rm -rf "$D.viejo"
 [ -d "$D" ] && mv "$D" "$D.viejo"
 mv "$NUEVO" "$D"

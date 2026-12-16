@@ -19,6 +19,7 @@ Se instala en prod como /usr/local/lib/posventa/espejo_servidor.py (root:root 75
 """
 import io
 import os
+import shutil
 import sqlite3
 import sys
 import tarfile
@@ -29,8 +30,9 @@ APP = os.environ.get("ESPEJO_APP", "/opt/preventa/app")
 
 
 def main():
-    fd, tmp = tempfile.mkstemp(prefix="posventa-espejo-", suffix=".db")
-    os.close(fd)
+    # Una carpeta (700) y no un archivo: si algo falla, también se van el -wal y el -shm de la copia
+    carpeta = tempfile.mkdtemp(prefix="posventa-espejo-")
+    tmp = os.path.join(carpeta, "preventa.db")
     try:
         origen = sqlite3.connect("file:%s?mode=ro" % BASE, uri=True, timeout=30)
         copia = sqlite3.connect(tmp)
@@ -57,7 +59,7 @@ def main():
             tar.add(APP, arcname="app", filter=lambda ti: None if "__pycache__" in ti.name or ti.name.endswith(".pyc") else ti)
         salida.flush()
     finally:
-        os.unlink(tmp)
+        shutil.rmtree(carpeta, ignore_errors=True)
 
 
 if __name__ == "__main__":
