@@ -7,6 +7,7 @@ Mientras Posventa no esté en producción, la de testing lee la Preventa de prod
 
   preventa.db   copia consistente con la API de backup de SQLite, abriendo el original en mode=ro
                 (resuelve el WAL; un cp del .db saldría viejo o roto)
+  (sin claves: los hashes de `usuario` y la tabla `clave_guardada` van vacíos)
   app/          el código de la Preventa de prod (sin __pycache__): Posventa hace las MISMAS cuentas
 
 No recibe argumentos (ignora SSH_ORIGINAL_COMMAND) y no escribe nada salvo su archivo temporal.
@@ -35,7 +36,19 @@ def main():
         copia = sqlite3.connect(tmp)
         with copia:
             origen.backup(copia)
+        # Las claves NO salen de prod (Ezequiel, 16/12/2026): ni los hashes de los usuarios ni las claves
+        # guardadas cifradas. Posventa no las usa: tiene sus propios usuarios.
+        tablas = {r[0] for r in copia.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        with copia:
+            if "usuario" in tablas:
+                cols = {r[1] for r in copia.execute("PRAGMA table_info(usuario)")}
+                for col in ("clave_hash", "clave", "clave_marca"):
+                    if col in cols:
+                        copia.execute("UPDATE usuario SET %s = NULL" % col)
+            if "clave_guardada" in tablas:
+                copia.execute("DELETE FROM clave_guardada")
         copia.execute("PRAGMA journal_mode = DELETE")
+        copia.execute("VACUUM")             # que lo borrado no quede en páginas libres
         copia.close()
         origen.close()
         salida = sys.stdout.buffer
