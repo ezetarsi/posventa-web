@@ -94,6 +94,14 @@ async def portero(request: Request, call_next):
     return r
 
 
+async def _cuerpo(request):
+    """El JSON del pedido, que tiene que ser un objeto: si no, 400 (y no un 500 más adelante)."""
+    d = await request.json()
+    if not isinstance(d, dict):
+        raise HTTPException(400, "formato inválido")
+    return d
+
+
 def quien():
     return _quien.get()
 
@@ -151,7 +159,7 @@ def ver_sesion():
 
 @app.post("/api/sesion")
 async def entrar(request: Request):
-    d = await request.json()
+    d = await _cuerpo(request)
     with _Con() as con:
         u, galleta, motivo = usuarios.autenticar(con, d.get("email"), d.get("clave") or "")
     if not u:
@@ -172,7 +180,7 @@ def salir():
 @app.post("/api/clave")
 async def cambiar_mi_clave(request: Request):
     u = quien()
-    d = await request.json()
+    d = await _cuerpo(request)
     with _Con() as con:
         guardado = usuarios.uno(con, u["email"])
         if not usuarios.coincide(d.get("actual") or "", guardado.get("clave_hash")):
@@ -198,7 +206,7 @@ def ver_usuarios():
 @app.post("/api/usuarios")
 async def guardar_usuario(request: Request):
     yo = _exigir("puede_administrar")
-    d = await request.json()
+    d = await _cuerpo(request)
     email = (d.get("email") or "").strip().lower()
     if email == yo["email"] and (d.get("rol") not in (None, "admin") or d.get("activo") is False):
         raise HTTPException(400, "no te podés sacar el acceso de administrador a vos mismo")
@@ -248,7 +256,7 @@ def ver_cliente(pv: str, cliente: str):
 @app.post("/api/feedback")
 async def guardar_feedback(request: Request):
     u = _exigir("puede_cargar")
-    d = await request.json()
+    d = await _cuerpo(request)
     pv = d.get("preventa") or ""
     _preventa_o_404(pv)
     origen = d.get("origen") if d.get("origen") in ("manual", "masivo") else "manual"
@@ -275,7 +283,7 @@ def ver_encuestas(pv: str = None):
 @app.post("/api/encuestas")
 async def crear_encuesta(request: Request):
     u = _exigir("puede_cargar")
-    d = await request.json()
+    d = await _cuerpo(request)
     pv = d.get("preventa") or ""
     _preventa_o_404(pv)
     with _Con() as con:
@@ -295,7 +303,7 @@ def ver_encuesta(eid: int):
 @app.post("/api/encuestas/{eid}/estado")
 async def estado_encuesta(eid: int, request: Request):
     _exigir("puede_cargar")
-    d = await request.json()
+    d = await _cuerpo(request)
     with _Con() as con:
         encuestas.cerrar(con, eid, bool(d.get("cerrada")), d.get("dias"))
         return encuestas.detalle(con, eid)
@@ -326,7 +334,7 @@ def ver_publica(token: str):
 
 @app.post("/api/publica/{token}")
 async def responder_publica(token: str, request: Request):
-    d = await request.json()
+    d = await _cuerpo(request)
     if not isinstance(d, dict):
         raise HTTPException(400, "formato inválido")
     with _Con() as con:

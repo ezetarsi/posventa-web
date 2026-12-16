@@ -151,6 +151,7 @@ ok(anon.get("/api/publica/" + tok101).status_code == 400, "una encuesta cerrada 
 ok(anon.get("/e/" + tok101).status_code == 200, "la página de la encuesta se sirve sin sesión")
 ok(anon.post("/api/publica/" + tok101, content="no es json", headers={"Content-Type": "application/json"}).status_code == 400, "un cuerpo que no es JSON: 400")
 ok(anon.post("/api/publica/" + tok101, json=[]).status_code == 400, "un cuerpo que no es objeto: 400")
+ok(anon.post("/api/sesion", json=[]).status_code == 400, "login con un cuerpo que no es objeto: 400")
 
 print()
 if fallas:
