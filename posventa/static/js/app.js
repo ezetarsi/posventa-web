@@ -204,6 +204,12 @@ async function vistaPlanilla() {
   app().innerHTML = '<div class="vacio">Cargando la planilla…</div>';
   const d = await api('/api/planilla/' + encodeURIComponent(S.pv));
   S.planilla = d;
+  if (!d.filas.length) {
+    app().innerHTML = `<div class="vacio" style="padding:60px 20px;font-size:14px"><b>${esc(d.titulo || S.pv)} · ${esc(d.temporada || '')}</b><br><br>
+      La Preventa no tiene productos con pedidos para esta temporada y rubro, así que todavía no hay nada para relevar.<br>
+      Probá con otra temporada en el selector de arriba.</div>`;
+    return;
+  }
   const r = d.resumen;
   const secciones = [...new Set(d.filas.map((f) => f.seccion).filter(Boolean))].sort();
   const marcas = [...new Set(d.filas.map((f) => f.marca).filter(Boolean))].sort();
