@@ -149,6 +149,8 @@ ok(r.status_code == 400, "si nadie compró lo que pregunta, no se crea")
 post("/api/encuestas/%d/estado" % e["id"], {"cerrada": True})
 ok(anon.get("/api/publica/" + tok101).status_code == 400, "una encuesta cerrada no se abre")
 ok(anon.get("/e/" + tok101).status_code == 200, "la página de la encuesta se sirve sin sesión")
+ok(anon.post("/api/publica/" + tok101, content="no es json", headers={"Content-Type": "application/json"}).status_code == 400, "un cuerpo que no es JSON: 400")
+ok(anon.post("/api/publica/" + tok101, json=[]).status_code == 400, "un cuerpo que no es objeto: 400")
 
 print()
 if fallas:

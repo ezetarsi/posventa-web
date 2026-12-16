@@ -129,6 +129,11 @@ async def _rechazo(request, e):
     return JSONResponse({"detail": str(e)}, status_code=400)
 
 
+@app.exception_handler(json.JSONDecodeError)
+async def _no_json(request, e):
+    return JSONResponse({"detail": "el pedido no trae un JSON válido"}, status_code=400)
+
+
 @app.exception_handler(sqlite3.OperationalError)
 async def _base(request, e):
     log.exception("error de base en %s", request.url.path)
