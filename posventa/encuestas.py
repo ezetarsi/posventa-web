@@ -175,6 +175,8 @@ def responder(con, token, respuestas, comentario=None):
     motivo = _vigente(lk)
     if motivo:
         raise feedback.Rechazo(motivo)
+    if not isinstance(respuestas, dict):
+        raise feedback.Rechazo("las respuestas no vienen en el formato esperado")
     permitidos = set(json.loads(lk["codigos"]))
     items = []
     for cod, valor in (respuestas or {}).items():

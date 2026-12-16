@@ -322,6 +322,8 @@ def ver_publica(token: str):
 @app.post("/api/publica/{token}")
 async def responder_publica(token: str, request: Request):
     d = await request.json()
+    if not isinstance(d, dict):
+        raise HTTPException(400, "formato inválido")
     with _Con() as con:
         r = encuestas.responder(con, token, d.get("respuestas") or {}, d.get("comentario"))
     return {"ok": True, "guardados": r["guardados"], "rechazados": len(r["rechazados"])}

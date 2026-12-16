@@ -71,6 +71,9 @@ def guardar(con, pv, items, usuario, origen, encuesta_id=None, ventas=None):
     ahora = config.ahora_texto()
     guardados, rechazados = 0, []
     for it in items or ():
+        if not isinstance(it, dict):
+            rechazados.append({"cliente": None, "codigo": None, "motivo": "renglón con formato inválido"})
+            continue
         cliente, codigo = str(it.get("cliente") or ""), str(it.get("codigo") or "").strip()
         try:
             c = ventas.get(cliente)
