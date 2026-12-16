@@ -34,7 +34,7 @@ rm -rf "$D.viejo"
 echo "$(date '+%F %T') espejo de prod al día ($(du -h "$D/preventa.db" | cut -f1))" >> posventa.log
 if [ "$CAMBIO_APP" = 1 ]; then
   echo "$(date '+%F %T') cambió el código de la Preventa de prod: se reinicia Posventa" >> posventa.log
-  pkill -u "$USER" -f '[s]ervir.py --posventa-web' || true
+  pkill -u "$(id -un)" -f '[s]ervir.py --posventa-web' || true
   sleep 2
   setsid nohup ./tools/arrancar.sh >/dev/null 2>&1 < /dev/null &
 fi
