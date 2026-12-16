@@ -45,39 +45,51 @@ input.campo:focus, select.campo:focus, textarea.campo:focus { outline: 2px solid
 .pv-barra .sep { flex: 1; }
 .pv-barra .cuenta { color: var(--tinta-3); font-size: 12px; }
 .pv-scroll { overflow: auto; max-height: calc(100vh - 54px - 52px); background: var(--hoja); }
-table.xl { border-collapse: separate; border-spacing: 0; font-size: 12.5px; min-width: 100%; }
-table.xl th, table.xl td { border-right: 1px solid var(--linea); border-bottom: 1px solid var(--linea); padding: 4px 7px;
+/* EL TAMAÑO DE LA PLANILLA (Ezequiel, 16/12/2026: «que se vea más grande y mejor las fotos»): todo escala con
+   --z, que se elige con A− / A+ en la barra y se recuerda en el navegador. */
+#tabla { --z: 1; --foto: calc(64px * var(--z)); }
+table.xl { border-collapse: separate; border-spacing: 0; font-size: calc(14px * var(--z)); min-width: 100%; }
+table.xl th, table.xl td { border-right: 1px solid var(--linea); border-bottom: 1px solid var(--linea); padding: calc(5px * var(--z)) calc(8px * var(--z));
   white-space: nowrap; background: var(--hoja); }
-table.xl thead th { position: sticky; top: 0; z-index: 3; background: var(--hoja-3); font-size: 10.5px; font-weight: 700;
+table.xl thead th { position: sticky; top: 0; z-index: 3; background: var(--hoja-3); font-size: calc(11.5px * var(--z)); font-weight: 700;
   letter-spacing: .05em; text-transform: uppercase; color: var(--tinta-2); text-align: center; vertical-align: bottom; }
 table.xl thead th.ordenable { cursor: pointer; }
 table.xl thead th.ordenable:hover { color: var(--marca); }
 table.xl thead th.ord { color: var(--marca); text-decoration: underline; }
 table.xl thead th.pv-col { background: var(--so-f); color: var(--so-t); border-bottom: 2px solid var(--marca); }
 table.xl thead th.cli { writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; height: 150px; max-height: 150px;
-  font-size: 10.5px; font-weight: 650; text-transform: none; letter-spacing: 0; padding: 6px 4px; }
+  font-size: calc(12px * var(--z)); font-weight: 650; text-transform: none; letter-spacing: 0; padding: 6px 4px; }
 table.xl thead th.cli.rel { color: var(--marca); }
 table.xl .fijo { position: sticky; z-index: 2; }
 table.xl thead .fijo { z-index: 4; }
 table.xl td.n, table.xl th.n { text-align: right; font-variant-numeric: tabular-nums; }
-table.xl td.desc { max-width: 300px; overflow: hidden; text-overflow: ellipsis; }
-table.xl td.cod { font-family: var(--mono); font-size: 12px; }
-table.xl td.foto { padding: 1px 3px; width: 40px; }
-table.xl td.foto img { width: 34px; height: 34px; object-fit: contain; background: #fff; border-radius: 4px; display: block; cursor: zoom-in; }
+table.xl td.desc { min-width: calc(240px * var(--z)); max-width: calc(380px * var(--z)); white-space: normal; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; }
+table.xl td.cod { font-family: var(--mono); font-size: calc(13px * var(--z)); }
+table.xl td.foto { padding: 3px; width: calc(var(--foto) + 8px); background: #fff; }
+table.xl td.foto img { width: var(--foto); height: var(--foto); object-fit: contain; background: #fff; border-radius: 6px; display: block;
+  cursor: zoom-in; image-rendering: auto; }
+/* al pasar el mouse, la foto en grande al lado (sin clic) */
+.foto-flota { position: fixed; z-index: 120; pointer-events: none; background: #fff; border-radius: 12px; padding: 6px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.28); border: 1px solid var(--linea); }
+.foto-flota img { width: 320px; height: 320px; object-fit: contain; display: block; }
+.zoom { display: inline-flex; border: 1px solid var(--linea-fuerte); border-radius: 8px; overflow: hidden; }
+.zoom button { border: 0; background: var(--hoja); padding: 6px 10px; cursor: pointer; font-weight: 700; color: var(--tinta-2); }
+.zoom button:hover { color: var(--marca); }
+.zoom span { padding: 6px 8px; font-size: 12px; color: var(--tinta-3); border-left: 1px solid var(--linea); border-right: 1px solid var(--linea); }
 table.xl tbody tr:hover td { background: var(--marca-suave); }
 table.xl td.pvc { background: var(--so-f); }
 table.xl td.gris { background: var(--gris-f); }
 table.xl tbody tr:hover td.gris { background: var(--gris-f); }
-table.xl td.cc { text-align: center; min-width: 44px; font-variant-numeric: tabular-nums; cursor: default; }
+table.xl td.cc { text-align: center; min-width: calc(54px * var(--z)); font-variant-numeric: tabular-nums; cursor: default; }
 table.xl td.cc.vend { cursor: pointer; color: var(--tinta-3); }
 table.xl td.cc.vend:hover { outline: 2px solid var(--marca); outline-offset: -2px; }
 table.xl td.cc.dato { color: var(--so-t); font-weight: 700; background: var(--so-f); }
-table.xl td.cc small { display: block; font-size: 9.5px; font-weight: 500; color: var(--tinta-3); }
+table.xl td.cc small { display: block; font-size: calc(10.5px * var(--z)); font-weight: 500; color: var(--tinta-3); }
 table.xl tfoot td { position: sticky; bottom: 0; background: var(--hoja-3); font-weight: 700; z-index: 2; }
 .nuevo-tag { display: inline-block; background: var(--nuevo-f); color: var(--nuevo-t); border-radius: 4px; font-size: 9.5px;
   font-weight: 800; padding: 0 4px; margin-left: 4px; }
 
-.senal { display: inline-block; width: 13px; height: 13px; border-radius: 50%; vertical-align: middle; }
+.senal { display: inline-block; width: 15px; height: 15px; border-radius: 50%; vertical-align: middle; }
 .senal.verde { background: var(--verde); } .senal.amarillo { background: var(--amarillo); } .senal.rojo { background: var(--rojo); }
 .senal.debil { opacity: .4; box-shadow: inset 0 0 0 2px rgba(255,255,255,.6); }
 .pct-barra { display: inline-block; width: 46px; height: 6px; border-radius: 3px; background: var(--linea); vertical-align: middle;

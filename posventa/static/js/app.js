@@ -118,6 +118,7 @@ function guardarEleccion() { localStorage.setItem('pv_eleccion', JSON.stringify(
 async function navegar() {
   const h = location.hash.replace(/^#\/?/, '') || 'planilla';
   const [vista, arg] = h.split('/');
+  $$('.foto-flota').forEach((x) => x.remove());
   $$('#nav a').forEach((a) => a.classList.toggle('acti', a.dataset.id === vista || (vista === 'encuesta' && a.dataset.id === 'encuestas')));
   if (!S.pv && vista !== 'usuarios') { app().innerHTML = '<div class="vacio">No hay preventas para mostrar.</div>'; return; }
   try {
@@ -180,7 +181,9 @@ function dialogo(titulo, html, botones) {
 }
 
 // ------------------------------------------------------------------ PLANILLA (lo que ve Santi)
-const PL = { q: '', sec: '', marca: '', soloDato: false, clientes: 'relevados', orden: null, desc: true, tope: 250 };
+const PL = { q: '', sec: '', marca: '', soloDato: false, clientes: 'relevados', orden: null, desc: true, tope: 250,
+  z: Number(localStorage.getItem('pv_zoom')) || 1.15 };
+const ZOOMS = [0.85, 1, 1.15, 1.3, 1.5, 1.75];
 
 const COLS = [
   { k: 'foto', t: '', cls: 'foto' },
@@ -237,6 +240,7 @@ async function vistaPlanilla() {
         <option value="relevados" ${PL.clientes === 'relevados' ? 'selected' : ''}>Columnas: clientes relevados</option>
         <option value="todos" ${PL.clientes === 'todos' ? 'selected' : ''}>Columnas: todos los clientes</option>
         <option value="ninguno" ${PL.clientes === 'ninguno' ? 'selected' : ''}>Sin columnas de clientes</option></select>
+      <span class="zoom" title="Tamaño de la planilla"><button type="button" id="zMenos">A−</button><span id="zVal"></span><button type="button" id="zMas">A+</button></span>
       <span class="sep"></span>
       <span class="cuenta" id="cuenta"></span>
       <span class="cuenta"><span class="senal verde"></span> ≥ ${r.verde}% · <span class="senal amarillo"></span> ≥ ${r.amarillo}% · <span class="senal rojo"></span> menos · apagado: poca cobertura</span>
@@ -250,7 +254,30 @@ async function vistaPlanilla() {
   $('#fMarca').onchange = (e) => { PL.marca = e.target.value; re(); };
   $('#fDato').onchange = (e) => { PL.soloDato = e.target.checked; re(); };
   $('#fCli').onchange = (e) => { PL.clientes = e.target.value; re(); };
+  const zoom = (paso) => {
+    const i = Math.max(0, Math.min(ZOOMS.length - 1, ZOOMS.indexOf(PL.z) + paso));
+    if (ZOOMS.indexOf(PL.z) < 0) PL.z = 1.15; else PL.z = ZOOMS[i];
+    localStorage.setItem('pv_zoom', PL.z);
+    $('#tabla').style.setProperty('--z', PL.z);
+    $('#zVal').textContent = Math.round(PL.z * 100) + '%';
+  };
+  $('#zMenos').onclick = () => zoom(-1);
+  $('#zMas').onclick = () => zoom(1);
+  zoom(0);
+  let flota = null;
+  $('#scroll').addEventListener('mouseover', (e) => {
+    const img = e.target.closest('td.foto img');
+    if (!img) return;
+    if (!flota) { flota = document.createElement('div'); flota.className = 'foto-flota'; flota.innerHTML = '<img alt="">'; document.body.appendChild(flota); }
+    $('img', flota).src = img.dataset.g;
+    const r = img.getBoundingClientRect();
+    flota.style.left = (r.right + 12) + 'px';
+    flota.style.top = Math.max(60, Math.min(window.innerHeight - 345, r.top - 140)) + 'px';
+    flota.hidden = false;
+  });
+  $('#scroll').addEventListener('mouseout', (e) => { if (flota && e.target.closest('td.foto img')) flota.hidden = true; });
   $('#scroll').onscroll = (e) => {
+    if (flota) flota.hidden = true;
     const s = e.target;
     if (s.scrollTop + s.clientHeight > s.scrollHeight - 600 && PL.tope < PL._total) { PL.tope += 250; pintarTabla(true); }
   };
@@ -306,7 +333,8 @@ function pintarTabla(soloMas) {
     let v;
     if (c.k === 'foto') {
       const ft = f.fotos && f.fotos[0];
-      v = ft ? `<img loading="lazy" src="${esc(ft.mini)}" data-g="${esc(ft.grande)}" alt="">` : '';
+      // la grande y no la miniatura: a 64 px la miniatura se ve borrosa
+      v = ft ? `<img loading="lazy" decoding="async" src="${esc(ft.grande)}" data-g="${esc(ft.grande)}" alt="">` : '';
     } else if (c.k === 'descripcion') {
       v = esc(f.descripcion || f.nombre || '') + (f.nuevo ? '<span class="nuevo-tag">NEW</span>' : '');
     } else if (c.f) v = c.f(f);
