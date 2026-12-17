@@ -1,23 +1,37 @@
 /* Posventa Sebigus — encima de estilo.css (la hoja de la Preventa, igual que Compras).
-   Lo único que cambia de raíz es el color: el naranja de Posventa. */
+   Lo único que cambia de raíz es el color: VERDE PASTEL, como el formato condicional de Excel (Ezequiel,
+   17/12/2026; relleno #C6EFCE y texto #006100). Era naranja. La barra de arriba es clara con letra verde oscuro. */
 
 :root {
-  --marca: #e8620c; --marca-claro: #f59e42; --marca-suave: #fff1e6;
-  --canvas: #f6f3f0; --hoja-2: #fcfaf8; --hoja-3: #f4eee9;
-  --linea: #ebe2da; --linea-fuerte: #d8cabd;
-  --so-t: #9a3d00; --so-f: #fff4ea; --so-b: #f6cfab;
-  --gris-f: #ece9e6;
+  --marca: #2f8a4e; --marca-claro: #5fae79; --marca-suave: #e6f6ea;
+  --canvas: #f3f6f3; --hoja-2: #f9fbf9; --hoja-3: #edf3ee;
+  --linea: #dfe8e1; --linea-fuerte: #c6d6ca;
+  --so-t: #006100; --so-f: #eaf8ee; --so-b: #b9e3c4;
+  --ex-f: #c6efce; --ex-t: #006100;
+  --gris-f: #eaecea;
   --verde: #1f9d55; --amarillo: #e0a106; --rojo: #d23a2a;
 }
 :root[data-piel="oscuro"] {
-  --marca: #f08a3c; --marca-claro: #ffb070; --marca-suave: #3a2618;
-  --canvas: #171412; --hoja: #201c19; --hoja-2: #26211d; --hoja-3: #2e2823;
-  --linea: #3a332d; --linea-fuerte: #4c433b;
-  --so-t: #ffb98a; --so-f: #33221a; --so-b: #5c3a24;
-  --gris-f: #1a1715;
+  --marca: #6cc78b; --marca-claro: #9adcb0; --marca-suave: #1b3324;
+  --canvas: #121614; --hoja: #1a201c; --hoja-2: #202722; --hoja-3: #27302a;
+  --linea: #2f3a33; --linea-fuerte: #3f4d43;
+  --so-t: #9fe3b2; --so-f: #1a2e21; --so-b: #2f5a3d;
+  --ex-f: #1f3b29; --ex-t: #b6efc4;
+  --gris-f: #161a17;
 }
-header.barra { background: linear-gradient(100deg, #d9560a 0%, var(--marca) 45%, #f2832d 100%); }
-:root[data-piel="oscuro"] header.barra { background: linear-gradient(100deg, #8f3a07 0%, #b4500f 60%, #c8661c 100%); }
+header.barra { background: linear-gradient(100deg, #b7e8c1 0%, var(--ex-f) 50%, #d6f5dc 100%); color: var(--ex-t);
+  border-bottom: 1px solid #a9d9b4; }
+header.barra .logo { color: var(--ex-t); }
+.barra nav a { color: #1f5c33; }
+.barra nav a:hover { background: rgba(0,97,0,.09); color: var(--ex-t); }
+.barra nav a.acti { background: rgba(0,97,0,.14); color: var(--ex-t); }
+.barra select, .barra .icono { background: rgba(255,255,255,.65); color: #0e3d1f; border-color: rgba(0,97,0,.25); }
+.barra select:hover, .barra .icono:hover { background: #fff; }
+.barra .icono, #btnQuien { color: #0e3d1f !important; }
+:root[data-piel="oscuro"] header.barra { background: linear-gradient(100deg, #183523 0%, #1f3b29 60%, #24452f 100%); border-bottom-color: #2f5a3d; }
+:root[data-piel="oscuro"] .barra nav a { color: #b6efc4; }
+:root[data-piel="oscuro"] .barra select, :root[data-piel="oscuro"] .barra .icono, :root[data-piel="oscuro"] #btnQuien {
+  background: rgba(255,255,255,.08); color: #d7f5df !important; border-color: rgba(182,239,196,.25); }
 
 .franja-pruebas { background: repeating-linear-gradient(135deg, #fff3c4 0 14px, #ffe48a 14px 28px); color: #5d4300;
   text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 3px; }
@@ -83,7 +97,7 @@ table.xl tbody tr:hover td.gris { background: var(--gris-f); }
 table.xl td.cc { text-align: center; min-width: calc(54px * var(--z)); font-variant-numeric: tabular-nums; cursor: default; }
 table.xl td.cc.vend { cursor: pointer; color: var(--tinta-3); }
 table.xl td.cc.vend:hover { outline: 2px solid var(--marca); outline-offset: -2px; }
-table.xl td.cc.dato { color: var(--so-t); font-weight: 700; background: var(--so-f); }
+table.xl td.cc.dato { color: var(--ex-t); font-weight: 700; background: var(--ex-f); }
 table.xl td.cc small { display: block; font-size: calc(10.5px * var(--z)); font-weight: 500; color: var(--tinta-3); }
 table.xl tfoot td { position: sticky; bottom: 0; background: var(--hoja-3); font-weight: 700; z-index: 2; }
 .nuevo-tag { display: inline-block; background: var(--nuevo-f); color: var(--nuevo-t); border-radius: 4px; font-size: 9.5px;
@@ -151,3 +165,4 @@ table.datos tr.rechazo td { background: var(--mal-f); }
 .toast.mal { background: var(--mal-t); color: #fff; }
 .o-dialogo-cuerpo input[type=checkbox] { display: inline; width: auto; margin: 0 6px 0 0; }
 .o-dialogo-pie { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--linea); }
+:root[data-piel="oscuro"] .kpi.destacado { background: linear-gradient(160deg, #24452f 0%, #2f6a43 130%); }

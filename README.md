@@ -9,7 +9,7 @@ y la temporada que viene no nos compran. Esta web lo mide.
 | mide | cuánto vendimos de lo que compramos | cuánto comprar | cuánto vendieron los clientes de lo que les vendimos |
 | columnas de la derecha | un pedido | una compra | un **cliente** |
 | celdas | bultos vendidos (Odoo) | bultos a comprar | **bultos que vendió el cliente** (se relevan) |
-| color | violeta | turquesa | **naranja** `#E8620C` |
+| color | violeta | turquesa | **verde pastel**, el del formato condicional de Excel (`#C6EFCE` con letra `#006100`) |
 
 La pantalla es la de la Preventa a propósito: misma grilla, mismas columnas en el mismo orden, las
 mismas fotos.
